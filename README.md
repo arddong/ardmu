@@ -1,6 +1,6 @@
 # ArdMusic
 
-A small Windows audio player for live events. Every track you drop in is played at the same loudness, so the operator does not have to ride the fader between songs that were mastered at different levels.
+A free, simple music player for Windows. Every song you add plays at the same volume, so you don't have to turn the volume up and down between quiet and loud tracks.
 
 ![ArdMusic in English](docs/screenshots/ardmu_en.png)
 
@@ -8,19 +8,18 @@ A small Windows audio player for live events. Every track you drop in is played 
 
 ## What it does
 
-- **Level match** – measures each file (LUFS) and raises or lowers it to one target level. Turn it off to play files untouched.
-- **Fade & cue (F or N)** – fades the current track out over a few seconds and parks the next one; press Space to start it.
-- **In / Out points (I / O)** – start or end a track anywhere.
-- **Schedule** – start a track, or fade-stop, at a set time (e.g. 14:30).
-- **Several lists** – keep one playlist per event or segment. Lists don't switch while something is playing.
-- **Meters** – L/R level meter, spectrum and short-term loudness of what is actually going out.
-- **Repeat / Shuffle**, drag-and-drop files or folders, double-click audio files to open them in ArdMusic.
+- **Same volume for every song** – measures each file (LUFS) once and evens out the level. Turn *Level match* off to hear files untouched.
+- **Simple playlists** – drag in files or folders; keep several lists and switch between them.
+- **Gentle fade (F)** – fades the song out instead of cutting it off.
+- **Skip intros (I / O)** – start or end a song anywhere.
+- **Timer** – start or fade out a song at a set time (alarm / sleep timer).
+- **Level meter**, Repeat, Shuffle, and double-click audio files to open them here.
 
 ## Languages
 
 한국어 · English · 日本語 · 简体中文 · Español · Português · العربية
 
-On first launch ArdMusic follows the Windows display language (Korean if that language isn't available). Change it any time from the box at the bottom right; it switches immediately, without stopping playback, and is remembered.
+ArdMusic follows the Windows display language on first launch. Change it any time from the box at the bottom right; it switches immediately, the music keeps playing, and the choice is remembered.
 
 | | | |
 |---|---|---|
@@ -31,21 +30,21 @@ On first launch ArdMusic follows the Windows display language (Korean if that la
 
 All screen text lives in `src/lang/<code>.json`. The keys are the Korean source strings; copy `en.json`, set `_code` and `_name`, translate the values and keep every `{}` placeholder. `python test/test_i18n.py` checks that no string is missing and that no Korean is left on screen.
 
-Shared stage vocabulary (Play, Stop, Fade, Cue, …) follows one glossary so that ArdMusic and the other arddong show tools use the same words.
-
 ## Keys
 
 | Key | Action |
 |---|---|
 | Space | Play / pause |
-| F / N | Fade out → cue next |
-| 1–9 | Jump to track |
-| I / O | Set in / out point |
+| ← / → | Skip 5 seconds |
+| ↑ / ↓ | Volume |
+| 1–9 | Play that song |
+| F / N | Fade out |
+| I / O | Set start / end point |
 | Ctrl+O | Add files |
 
 ## Install
 
-Run `ArdMusic_Setup_<version>.exe`. It installs for the current user only (no administrator rights) and the installer itself follows the Windows language.
+Run `ArdMusic_Setup_<version>.exe`. It installs for your user only (no administrator rights) and the installer follows the Windows language.
 
 ## Build from source
 
